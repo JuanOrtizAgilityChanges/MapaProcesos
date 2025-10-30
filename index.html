@@ -463,8 +463,11 @@
                 }
             });
             
-            uploadArea.addEventListener('click', function() {
-                document.getElementById('csvFile').click();
+            uploadArea.addEventListener('click', function(e) {
+                // Evitar que se abra dos veces si hacen click en el label
+                if (e.target.tagName !== 'LABEL' && !e.target.closest('label')) {
+                    document.getElementById('csvFile').click();
+                }
             });
         }
         
